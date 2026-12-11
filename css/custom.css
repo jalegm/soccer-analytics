@@ -1,0 +1,43 @@
+/* Javier Gil portfolio styles. Bootstrap remains in css/styles.css. */
+:root { --portfolio-navy: #102a43; --portfolio-navy-dark: #0b1f33; --portfolio-blue: #1769aa; --portfolio-blue-soft: #eaf3fb; --portfolio-border: #d9e2ec; --portfolio-muted: #52606d; }
+body { color: var(--portfolio-navy); background-color: #f7f9fc; font-size: 1.02rem; }
+.text-muted { color: var(--portfolio-muted) !important; }
+p, li { line-height: 1.7; }
+.lead { line-height: 1.65; }
+.text-navy { color: var(--portfolio-navy) !important; }
+.text-accent { color: var(--portfolio-blue) !important; }
+.navbar-brand, .nav-link, .btn, h1, h2, h3, h4, h5, h6 { letter-spacing: -0.02em; }
+.navbar-brand { font-size: 1.2rem; }
+.navbar-light .navbar-nav .nav-link { color: var(--portfolio-muted); }
+.navbar-light .navbar-nav .nav-link:hover, .navbar-light .navbar-nav .nav-link.active { color: var(--portfolio-blue); }
+.btn-primary { --bs-btn-bg: var(--portfolio-blue); --bs-btn-border-color: var(--portfolio-blue); --bs-btn-hover-bg: var(--portfolio-navy); --bs-btn-hover-border-color: var(--portfolio-navy); --bs-btn-active-bg: var(--portfolio-navy); --bs-btn-active-border-color: var(--portfolio-navy); }
+.btn-outline-primary { --bs-btn-color: var(--portfolio-blue); --bs-btn-border-color: var(--portfolio-blue); --bs-btn-hover-bg: var(--portfolio-blue); --bs-btn-hover-border-color: var(--portfolio-blue); }
+.hero-section { background-color: #eef5fb; border-bottom: 1px solid var(--portfolio-border); }
+.hero-title { line-height: 1.05; }
+.hero-subtitle { line-height: 1.35; }
+.eyebrow { color: var(--portfolio-blue); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; }
+.initials-card { display: flex; width: min(100%, 340px); aspect-ratio: 1; align-items: center; justify-content: center; border: 16px solid #c9dff1; border-radius: 50%; background-color: var(--portfolio-navy); box-shadow: 0 1.5rem 3rem rgba(16, 42, 67, 0.16); color: #fff; font-size: clamp(4.5rem, 12vw, 7.5rem); font-weight: 800; letter-spacing: -0.08em; padding-right: 0.08em; }
+.info-card, .education-card, .resume-sidebar-card { border: 1px solid var(--portfolio-border); border-radius: 0.85rem; background-color: #fff; padding: 1.75rem; }
+.info-card { transition: box-shadow 0.2s ease, transform 0.2s ease; }
+.info-card:hover { box-shadow: 0 0.75rem 1.5rem rgba(16, 42, 67, 0.08); transform: translateY(-2px); }
+.icon-wrap { display: inline-flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; border-radius: 0.65rem; background-color: var(--portfolio-blue-soft); color: var(--portfolio-blue); font-size: 1.35rem; }
+.interest-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.interest-list span { border-left: 3px solid var(--portfolio-blue); background-color: var(--portfolio-blue-soft); color: var(--portfolio-navy); font-weight: 700; padding: 1rem; }
+.interest-list i { color: var(--portfolio-blue); margin-right: 0.5rem; }
+.site-footer { border-top: 1px solid var(--portfolio-border); background-color: #fff; }
+.footer-link { color: var(--portfolio-blue); font-weight: 700; text-decoration: none; }
+.footer-link:hover { color: var(--portfolio-navy); }
+.resume-heading { border-bottom: 1px solid var(--portfolio-border); padding-bottom: 2rem; }
+.section-title { border-bottom: 2px solid var(--portfolio-blue); color: var(--portfolio-navy); font-size: 1.5rem; font-weight: 800; margin-bottom: 2rem; padding-bottom: 0.75rem; }
+.timeline { border-left: 2px solid #c9dff1; padding-left: 1.5rem; }
+.timeline-item { position: relative; margin-bottom: 2.5rem; }
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-item::before { position: absolute; top: 0.35rem; left: calc(-1.5rem - 7px); width: 0.75rem; height: 0.75rem; border: 2px solid #fff; border-radius: 50%; background-color: var(--portfolio-blue); box-shadow: 0 0 0 2px #c9dff1; content: ""; }
+.resume-bullets { color: var(--portfolio-muted); padding-left: 1.15rem; }
+.resume-bullets li { margin-bottom: 0.45rem; }
+.skill-list { color: var(--portfolio-muted); margin-bottom: 0; padding-left: 1.15rem; }
+.skill-list li { margin-bottom: 0.55rem; }
+.skill-list li::marker { color: var(--portfolio-blue); }
+@media (max-width: 575.98px) { .interest-list { grid-template-columns: 1fr; } .initials-card { width: min(75vw, 280px); border-width: 11px; } }
+@media (max-width: 575.98px) { .hero-title { font-size: clamp(3rem, 16vw, 4.5rem); } .hero-subtitle { font-size: 1.35rem; } }
+@media (prefers-reduced-motion: reduce) { .info-card { transition: none; } }

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LARPING FOOTY Analytics Lab — playful, illustrative football analytics tools.">
+    <title>The LARP Lab | LARPING FOOTY</title>
+    <link rel="stylesheet" href="css/scratch.css">
+    <style>
+        .lab-main { max-width: 1600px; }
+        .lab-intro { max-width: 58rem; }
+        .lab-intro h1 { color: #f8fafc; font-size: clamp(3rem, 7vw, 7rem); letter-spacing: -0.07em; line-height: .92; margin: 0 0 1.25rem; }
+        .lab-intro p:not(.footy-eyebrow) { color: #cbd5e1; font-size: clamp(1.05rem, 1.7vw, 1.25rem); line-height: 1.7; max-width: 52rem; }
+        .lab-disclaimer { border-left: 3px solid #4ade80; color: #94a3b8; font-size: .9rem; line-height: 1.6; margin: 1.5rem 0 0; padding-left: .85rem; }
+        .lab-tool-grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 2rem 0; }
+        .lab-tool-card { background: #152438; border: 1px solid rgba(148,163,184,.24); border-radius: 1rem; color: #f8fafc; cursor: pointer; padding: 1.25rem; text-align: left; transition: border-color 160ms ease, transform 160ms ease, background 160ms ease; }
+        .lab-tool-card:hover, .lab-tool-card:focus-visible, .lab-tool-card.is-active { background: #1b3048; border-color: #4ade80; outline: none; transform: translateY(-2px); }
+        .lab-tool-number { color: #4ade80; display: block; font-size: .78rem; font-weight: 850; letter-spacing: .1em; margin-bottom: .75rem; text-transform: uppercase; }
+        .lab-tool-card strong { display: block; font-size: 1.1rem; margin-bottom: .4rem; }
+        .lab-tool-card span:last-child { color: #94a3b8; font-size: .9rem; line-height: 1.5; }
+        .lab-workspace { background: rgba(21,36,56,.72); border: 1px solid rgba(148,163,184,.22); border-radius: 1.1rem; min-width: 0; padding: clamp(1rem, 3vw, 2.5rem); }
+        .lab-panel[hidden] { display: none; }
+        .lab-panel-header { align-items: end; display: flex; gap: 1rem; justify-content: space-between; margin-bottom: 1.5rem; }
+        .lab-panel-header h2 { margin: 0; }
+        .lab-panel-header p { color: #94a3b8; margin: 0; max-width: 38rem; }
+        .lab-layout { align-items: start; display: grid; gap: 2rem; grid-template-columns: minmax(0, 1.2fr) minmax(17rem, .8fr); }
+        .lab-controls { background: rgba(13,25,40,.7); border: 1px solid rgba(148,163,184,.2); border-radius: .85rem; padding: 1rem; }
+        .lab-controls h3 { border: 0; color: #f8fafc; margin-bottom: 1rem; padding: 0; }
+        .lab-controls label { color: #cbd5e1; display: block; font-size: .9rem; font-weight: 750; margin: .9rem 0 .35rem; }
+        .lab-controls select, .lab-controls input[type="number"] { background: #152438; border: 1px solid rgba(148,163,184,.4); border-radius: .45rem; color: #f8fafc; font: inherit; padding: .65rem; width: 100%; }
+        .lab-controls input[type="range"] { accent-color: #4ade80; width: 100%; }
+        .lab-range-row { align-items: center; display: flex; gap: .75rem; }
+        .lab-range-value { color: #4ade80; font-variant-numeric: tabular-nums; min-width: 3rem; text-align: right; }
+        .lab-button, .lab-choice { background: #4ade80; border: 1px solid #4ade80; border-radius: .55rem; color: #0d1928; cursor: pointer; font: inherit; font-weight: 850; padding: .7rem .95rem; }
+        .lab-button:disabled { cursor: not-allowed; opacity: .5; }
+        .lab-button:hover, .lab-button:focus-visible, .lab-choice:hover, .lab-choice:focus-visible { background: #86efac; border-color: #86efac; }
+        .lab-button.secondary { background: transparent; border-color: rgba(74,222,128,.45); color: #4ade80; }
+        .lab-button.secondary:hover, .lab-button.secondary:focus-visible { background: rgba(74,222,128,.12); }
+        .lab-button-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+        .lab-result { background: #0d1928; border: 1px solid rgba(74,222,128,.25); border-radius: .8rem; margin-top: 1rem; padding: 1rem; }
+        .lab-result strong { color: #4ade80; }
+        .lab-stat-grid { display: grid; gap: .7rem; grid-template-columns: repeat(3, minmax(0,1fr)); margin-top: 1rem; }
+        .lab-stat { background: #152438; border-radius: .6rem; padding: .8rem; text-align: center; }
+        .lab-stat b { color: #4ade80; display: block; font-size: 1.35rem; }
+        .lab-stat small { color: #94a3b8; }
+        .lab-pitch { background: #123d2d; border: 2px solid rgba(248,250,252,.7); border-radius: .75rem; display: block; height: auto; max-width: 100%; width: 100%; }
+        .lab-pitch text { fill: #f8fafc; font-family: system-ui, sans-serif; }
+        .lab-pitch .pitch-line { fill: none; stroke: rgba(248,250,252,.68); stroke-width: .7; }
+        .lab-pitch .pitch-accent { fill: none; stroke: #4ade80; stroke-width: .8; }
+        .lab-legend { color: #94a3b8; font-size: .82rem; margin: .6rem 0 0; }
+        .lab-chart { background: #0d1928; border: 1px solid rgba(148,163,184,.2); border-radius: .75rem; padding: .75rem; width: 100%; }
+        .lab-chart text { fill: #cbd5e1; font-family: system-ui, sans-serif; font-size: 12px; }
+        .bar-a { fill: #4ade80; } .bar-b { fill: #60a5fa; }
+        .lab-bars-legend { color: #94a3b8; display: flex; gap: 1rem; font-size: .82rem; margin-top: .5rem; }
+        .lab-bars-legend i { background: #4ade80; display: inline-block; height: .7rem; margin-right: .3rem; width: .7rem; } .lab-bars-legend i.blue { background: #60a5fa; }
+        .penalty-direction { display: grid; gap: .5rem; grid-template-columns: repeat(3,1fr); margin-top: .5rem; }
+        .penalty-direction button { background: #152438; border: 1px solid rgba(148,163,184,.35); border-radius: .45rem; color: #cbd5e1; cursor: pointer; padding: .65rem .35rem; }
+        .penalty-direction button.is-selected { border-color: #4ade80; color: #4ade80; }
+        .penalty-game { background: #081522; border: 1px solid rgba(74,222,128,.32); border-radius: .9rem; overflow: hidden; position: relative; }
+        .penalty-scene { display: block; height: auto; touch-action: manipulation; width: 100%; }
+        .penalty-scene text { fill: #f8fafc; font-family: system-ui, sans-serif; }
+        .penalty-target { cursor: pointer; fill: rgba(74,222,128,.08); stroke: rgba(248,250,252,.26); stroke-width: 1; transition: fill 140ms ease, stroke 140ms ease; }
+        .penalty-target:hover, .penalty-target:focus { fill: rgba(74,222,128,.34); stroke: #4ade80; stroke-width: 2; outline: none; }
+        .penalty-target.is-selected { fill: rgba(74,222,128,.3); stroke: #4ade80; stroke-width: 2; }
+        .penalty-target.is-disabled { cursor: default; pointer-events: none; }
+        .penalty-net { fill: url(#penalty-net-pattern); opacity: .85; }
+        .penalty-goal-glow { fill: none; opacity: 0; stroke: #4ade80; stroke-width: 8; }
+        .penalty-game.goal-celebration .penalty-goal-glow { animation: penalty-goal-glow 900ms ease-out; }
+        .penalty-game.goal-celebration .penalty-scene { animation: penalty-scene-pulse 700ms ease-out; }
+        .penalty-keeper { transform-box: fill-box; transform-origin: center; }
+        .penalty-confetti { opacity: 0; }
+        .penalty-game.goal-celebration .penalty-confetti { animation: confetti-pop 900ms ease-out both; }
+        .penalty-game.is-shooting .penalty-target { cursor: wait; pointer-events: none; }
+        .penalty-power { align-items: center; display: flex; gap: .75rem; }
+        .penalty-power input { accent-color: #4ade80; flex: 1; }
+        .penalty-power output { color: #4ade80; font-weight: 850; min-width: 3.2rem; text-align: right; }
+        .penalty-round { align-items: center; display: flex; gap: .7rem; justify-content: space-between; }
+        .penalty-round-track { background: #0d1928; border-radius: 999px; display: flex; gap: .35rem; padding: .35rem; }
+        .penalty-round-dot { background: #334155; border-radius: 50%; height: .8rem; width: .8rem; }
+        .penalty-round-dot.goal { background: #4ade80; } .penalty-round-dot.save { background: #60a5fa; } .penalty-round-dot.miss { background: #f87171; }
+        .penalty-history { display: grid; gap: .35rem; list-style: none; margin: .9rem 0 0; padding: 0; }
+        .penalty-history li { align-items: center; background: rgba(21,36,56,.8); border-radius: .4rem; color: #cbd5e1; display: flex; font-size: .88rem; justify-content: space-between; padding: .45rem .6rem; }
+        .penalty-history li strong { color: #4ade80; }
+        .penalty-final { border: 1px solid #4ade80; color: #f8fafc; display: none; font-size: 1rem; line-height: 1.55; margin-top: 1rem; padding: .8rem; }
+        .penalty-final.is-visible { display: block; }
+        @keyframes penalty-goal-glow { 0% { opacity: .95; } 100% { opacity: 0; } }
+        @keyframes penalty-scene-pulse { 50% { filter: saturate(1.45) brightness(1.15); } }
+        @keyframes confetti-pop { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(45px); } }
+        @media (prefers-reduced-motion: reduce) { .penalty-keeper, .game-ball, .penalty-confetti, .penalty-goal-glow, .penalty-scene { animation-duration: 1ms !important; } }
+        .lab-inline-note { color: #94a3b8; font-size: .85rem; line-height: 1.5; }
+        .formation-player { cursor: pointer; }
+        .formation-player:hover circle, .formation-player.is-selected circle { fill: #86efac; stroke: #ffffff; stroke-width: 1.2; }
+        .lab-footer-link { display: inline-block; margin-top: 1.5rem; }
+        @media (max-width: 900px) { .lab-tool-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } .lab-layout { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) { .lab-tool-grid { grid-template-columns: 1fr; } .lab-panel-header { align-items: start; flex-direction: column; } .lab-stat-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="footy-page lab-page">
+    <header class="footy-header">
+        <nav class="footy-nav" aria-label="Primary navigation">
+            <a class="footy-brand" href="footy.html">LARPING <span>FOOTY</span></a>
+            <input class="footy-nav-toggle" type="checkbox" id="footy-nav-toggle" aria-label="Toggle navigation">
+            <label class="footy-nav-toggle-label" for="footy-nav-toggle"><span></span><span></span><span></span></label>
+            <div class="footy-nav-links">
+                <a href="matches.html">Match Centre</a><a href="knowledge.html">Ball Knowledge</a><a href="history.html">European Royalty</a><a href="analytics-lab.html" aria-current="page">The LARP Lab</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard-main lab-main">
+        <section class="dashboard-intro lab-intro">
+            <p class="footy-eyebrow">The LARP Lab</p>
+            <h1>Test your expertise.</h1>
+            <p>Six playful football tools for exploring the numbers behind the beautiful game. Make a prediction, move a player, and larp like you have a coaching badge.</p>
+            <p class="lab-disclaimer">All statistics, probabilities, player profiles, and movement patterns in this lab are simulated or illustrative. They are simplified educational models, not scouting reports or real-world forecasts.</p>
+        </section>
+
+        <div class="lab-tool-grid" role="tablist" aria-label="Analytics Lab tools">
+            <button class="lab-tool-card is-active" type="button" role="tab" aria-selected="true" aria-controls="tool-xg" data-tool="tool-xg"><span class="lab-tool-number">01 · Attack</span><strong>xG Simulator</strong><span>Click the pitch to build a chance-quality model.</span></button>
+            <button class="lab-tool-card" type="button" role="tab" aria-selected="false" aria-controls="tool-compare" data-tool="tool-compare"><span class="lab-tool-number">02 · Players</span><strong>Player Comparison</strong><span>Compare two illustrative profiles across five metrics.</span></button>
+            <button class="lab-tool-card" type="button" role="tab" aria-selected="false" aria-controls="tool-predict" data-tool="tool-predict"><span class="lab-tool-number">03 · Forecast</span><strong>Match Predictor</strong><span>Adjust team strengths and calculate a simple forecast.</span></button>
+            <button class="lab-tool-card" type="button" role="tab" aria-selected="false" aria-controls="tool-penalty" data-tool="tool-penalty"><span class="lab-tool-number">04 · Pressure</span><strong>Penalty Simulator</strong><span>Pick a corner, move the keeper, and track the outcome.</span></button>
+            <button class="lab-tool-card" type="button" role="tab" aria-selected="false" aria-controls="tool-heatmap" data-tool="tool-heatmap"><span class="lab-tool-number">05 · Space</span><strong>Heatmap Explorer</strong><span>See how different roles occupy the pitch.</span></button>
+            <button class="lab-tool-card" type="button" role="tab" aria-selected="false" aria-controls="tool-tactics" data-tool="tool-tactics"><span class="lab-tool-number">06 · Shape</span><strong>Tactical Explorer</strong><span>Switch formations and inspect each position.</span></button>
+        </div>
+
+        <section class="lab-workspace">
+            <div class="lab-panel" id="tool-xg" role="tabpanel">
+                <div class="lab-panel-header"><div><p class="section-kicker">Chance quality</p><h2>xG Simulator</h2></div><p>Click anywhere in the attacking half to simulate a shot. Closer, more central shots receive a higher illustrative probability.</p></div>
+                <div class="lab-layout">
+                    <div>
+                        <svg class="lab-pitch" id="xg-pitch" viewBox="0 0 100 60" role="img" aria-label="Interactive illustrative football pitch for shot locations"><rect width="100" height="60" fill="#164d36"/><path class="pitch-line" d="M1 1h98v58H1zM50 1v58M50 25a5 5 0 1 0 0 10a5 5 0 1 0 0-10M99 20h-12v20h12M99 25h-6v10h6"/><circle class="pitch-line" cx="50" cy="30" r="8"/><path class="pitch-accent" d="M99 25h1v10h-1"/><g id="xg-shots"></g></svg>
+                        <p class="lab-legend">Illustrative pitch: the right-hand goal is the target. Click to add a shot; click Reset to clear it.</p>
+                    </div>
+                    <div class="lab-controls"><h3>Your shot profile</h3><p class="lab-inline-note">This simplified model uses shot distance and centrality. It is not a real xG provider.</p><div class="lab-stat-grid"><div class="lab-stat"><b id="xg-last">—</b><small>Last shot xG</small></div><div class="lab-stat"><b id="xg-total">0.00</b><small>Cumulative xG</small></div><div class="lab-stat"><b id="xg-count">0</b><small>Shots</small></div></div><div class="lab-result" id="xg-message">Click the pitch to take your first shot.</div><div class="lab-button-row"><button class="lab-button secondary" type="button" id="xg-reset">Reset shots</button></div></div>
+                </div>
+            </div>
+
+            <div class="lab-panel" id="tool-compare" role="tabpanel" hidden>
+                <div class="lab-panel-header"><div><p class="section-kicker">Illustrative profiles</p><h2>Player Comparison</h2></div><p>Select two simulated players to compare their headline attacking, passing, shooting, and defensive numbers.</p></div>
+                <div class="lab-layout"><div><svg class="lab-chart" id="player-chart" viewBox="0 0 720 390" role="img" aria-label="Bar chart comparing two illustrative players"></svg><div class="lab-bars-legend"><span><i></i><span id="player-a-label">Player A</span></span><span><i class="blue"></i><span id="player-b-label">Player B</span></span></div></div><div class="lab-controls"><h3>Choose players</h3><label for="player-a">Player A</label><select id="player-a"></select><label for="player-b">Player B</label><select id="player-b"></select><div class="lab-result" id="compare-summary">Choose two players to compare their illustrative profiles.</div><button class="lab-button secondary" type="button" id="compare-reset">Reset comparison</button></div></div>
+            </div>
+
+            <div class="lab-panel" id="tool-predict" role="tabpanel" hidden>
+                <div class="lab-panel-header"><div><p class="section-kicker">Simplified model</p><h2>Match Predictor</h2></div><p>Adjust each team’s attack and defense, then add home advantage. The normalized output is an educational estimate, not a betting forecast.</p></div>
+                <div class="lab-layout"><div><svg class="lab-chart" id="predictor-chart" viewBox="0 0 720 300" role="img" aria-label="Match prediction probability chart"></svg><div class="lab-stat-grid"><div class="lab-stat"><b id="prob-home">—</b><small>Home win</small></div><div class="lab-stat"><b id="prob-draw">—</b><small>Draw</small></div><div class="lab-stat"><b id="prob-away">—</b><small>Away win</small></div></div></div><div class="lab-controls"><h3>Team inputs (0–100)</h3><label for="home-attack">Home attack</label><div class="lab-range-row"><input id="home-attack" type="range" min="0" max="100" value="72"><span class="lab-range-value" id="home-attack-value">72</span></div><label for="home-defense">Home defense</label><div class="lab-range-row"><input id="home-defense" type="range" min="0" max="100" value="66"><span class="lab-range-value" id="home-defense-value">66</span></div><label for="away-attack">Away attack</label><div class="lab-range-row"><input id="away-attack" type="range" min="0" max="100" value="68"><span class="lab-range-value" id="away-attack-value">68</span></div><label for="away-defense">Away defense</label><div class="lab-range-row"><input id="away-defense" type="range" min="0" max="100" value="70"><span class="lab-range-value" id="away-defense-value">70</span></div><label for="home-advantage">Home advantage</label><div class="lab-range-row"><input id="home-advantage" type="range" min="0" max="20" value="8"><span class="lab-range-value" id="home-advantage-value">8</span></div><button class="lab-button secondary" type="button" id="predict-reset">Reset inputs</button></div></div>
+            </div>
+
+            <div class="lab-panel" id="tool-penalty" role="tabpanel" hidden>
+                <div class="lab-panel-header"><div><p class="section-kicker">One kick, big feelings</p><h2>Penalty Simulator</h2></div><p>Step up from the penalty spot. Aim inside the goal, set your power, and try to beat the keeper in a five-shot shootout.</p></div>
+                <div class="lab-layout">
+                    <div>
+                        <div class="penalty-game" id="penalty-game">
+                            <svg class="penalty-scene" id="penalty-scene" viewBox="0 0 1000 620" role="img" aria-label="First-person illustrative penalty shootout scene">
+                                <defs>
+                                    <linearGradient id="stadium-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102a43"/><stop offset="1" stop-color="#1b344b"/></linearGradient>
+                                    <linearGradient id="stadium-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d7048"/><stop offset="1" stop-color="#0b3828"/></linearGradient>
+                                    <pattern id="penalty-net-pattern" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0L18 18M18 0L0 18" stroke="#dbeafe" stroke-opacity=".42" stroke-width="1"/></pattern>
+                                    <radialGradient id="stadium-light"><stop offset="0" stop-color="#f8fafc" stop-opacity=".32"/><stop offset="1" stop-color="#f8fafc" stop-opacity="0"/></radialGradient>
+                                </defs>
+                                <rect width="1000" height="310" fill="url(#stadium-sky)"/>
+                                <path d="M0 140 Q150 70 300 135T600 135T1000 120V235H0Z" fill="#0b1725"/>
+                                <path d="M0 178 Q160 116 320 178T640 170T1000 155V230H0Z" fill="#152438"/>
+                                <g fill="#f8fafc" opacity=".28"><circle cx="130" cy="172" r="3"/><circle cx="180" cy="145" r="2"/><circle cx="245" cy="182" r="3"/><circle cx="720" cy="168" r="3"/><circle cx="810" cy="143" r="2"/><circle cx="900" cy="178" r="3"/></g>
+                                <ellipse cx="500" cy="170" rx="340" ry="140" fill="url(#stadium-light)"/>
+                                <path d="M0 270 Q500 205 1000 270V620H0Z" fill="url(#stadium-grass)"/>
+                                <path d="M0 330 Q500 270 1000 330M0 400 Q500 340 1000 400M0 485 Q500 425 1000 485" fill="none" stroke="#4ade80" stroke-opacity=".14" stroke-width="3"/>
+                                <path d="M180 265 L820 265 L900 540 L100 540 Z" fill="none" stroke="#f8fafc" stroke-opacity=".32" stroke-width="3"/>
+                                <path d="M275 340 Q500 290 725 340" fill="none" stroke="#f8fafc" stroke-opacity=".24" stroke-width="3"/>
+                                <path d="M220 185 L780 185 L830 320 L170 320 Z" fill="#07111f" fill-opacity=".42"/>
+                                <rect x="220" y="185" width="560" height="135" fill="url(#penalty-net-pattern)"/>
+                                <path d="M220 185H780V320H220Z" fill="none" stroke="#f8fafc" stroke-width="8"/>
+                                <path d="M220 185L185 350M780 185L815 350" fill="none" stroke="#f8fafc" stroke-width="8"/>
+                                <path class="penalty-goal-glow" d="M220 185H780V320H220Z"/>
+                                <g id="penalty-targets" aria-label="Nine goal aiming zones"></g>
+                                <g id="penalty-keeper" class="penalty-keeper" transform="translate(500 245)"><ellipse cx="0" cy="32" rx="34" ry="8" fill="#07111f" fill-opacity=".45"/><circle cx="0" cy="-18" r="13" fill="#c08457"/><path d="M-16 -4 Q0 -16 16 -4L24 35H-24Z" fill="#60a5fa" stroke="#dbeafe" stroke-width="2"/><path d="M-22 2L-48 20M22 2L48 20M-12 34L-22 62M12 34L22 62" fill="none" stroke="#60a5fa" stroke-width="8" stroke-linecap="round"/><circle cx="-5" cy="-20" r="2" fill="#0d1928"/><circle cx="5" cy="-20" r="2" fill="#0d1928"/></g>
+                                <g id="game-ball" class="game-ball" transform="translate(500 548)"><circle r="15" fill="#f8fafc" stroke="#0d1928" stroke-width="3"/><path d="M-5 -5L0 -10L6 -5L4 2L-4 2Z" fill="#0d1928"/></g>
+                                <g id="penalty-confetti" class="penalty-confetti" fill="#4ade80"><circle cx="300" cy="240" r="5"/><circle cx="380" cy="205" r="4" fill="#fbbf24"/><circle cx="620" cy="215" r="5" fill="#60a5fa"/><circle cx="700" cy="245" r="4" fill="#fbbf24"/></g>
+                                <text x="500" y="600" text-anchor="middle" font-size="18" fill="#cbd5e1">AIM FOR THE NET • SELECT A ZONE ABOVE</text>
+                            </svg>
+                        </div>
+                        <p class="lab-legend">Aim for one of nine goal zones. The simplified model uses target placement, power, and randomized goalkeeper movement. It is not a real goalkeeper model.</p>
+                    </div>
+                    <div class="lab-controls">
+                        <h3>Penalty setup</h3>
+                        <div class="penalty-round"><span class="lab-inline-note">Round <strong id="penalty-round-number">1</strong> of 5</span><div class="penalty-round-track" id="penalty-round-track" aria-label="Five-shot progress"><span class="penalty-round-dot"></span><span class="penalty-round-dot"></span><span class="penalty-round-dot"></span><span class="penalty-round-dot"></span><span class="penalty-round-dot"></span></div></div>
+                        <label for="penalty-power">Shot power</label>
+                        <div class="penalty-power"><input id="penalty-power" type="range" min="35" max="100" value="72"><output id="penalty-power-value" for="penalty-power">72%</output></div>
+                        <p class="lab-inline-note"><strong>Simplified probability model:</strong> target placement changes save/miss risk, power changes accuracy, and goalkeeper movement is randomized. Balanced power is more accurate; very high power can miss the target.</p>
+                        <div class="lab-result" id="penalty-message">Choose a target zone inside the goal to take your first shot.</div>
+                        <div class="lab-stat-grid"><div class="lab-stat"><b id="penalty-goals">0</b><small>Goals</small></div><div class="lab-stat"><b id="penalty-saves">0</b><small>Saves</small></div><div class="lab-stat"><b id="penalty-misses">0</b><small>Misses</small></div></div>
+                        <div class="lab-result"><strong>Conversion</strong> <span id="penalty-rate">0%</span><br><span class="lab-inline-note">Shots: <span id="penalty-shots">0</span> / 5</span></div>
+                        <ol class="penalty-history" id="penalty-history" aria-label="Shot history"></ol>
+                        <div class="penalty-final" id="penalty-final"></div>
+                        <div class="lab-button-row"><button class="lab-button" type="button" id="take-penalty">Take shot</button><button class="lab-button secondary" type="button" id="penalty-reset">Restart shootout</button><button class="lab-button" type="button" id="penalty-play-again" hidden>Play again</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lab-panel" id="tool-heatmap" role="tabpanel" hidden>
+                <div class="lab-panel-header"><div><p class="section-kicker">Movement and space</p><h2>Heatmap Explorer</h2></div><p>Choose a role to see a different illustrative activity pattern. Warmer zones represent more frequent involvement.</p></div>
+                <div class="lab-layout"><div><svg class="lab-pitch" viewBox="0 0 100 60" role="img" aria-label="Illustrative soccer movement heatmap"><defs><radialGradient id="heat-green"><stop offset="0" stop-color="#4ade80" stop-opacity=".9"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></radialGradient><radialGradient id="heat-orange"><stop offset="0" stop-color="#fb923c" stop-opacity=".95"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient><radialGradient id="heat-red"><stop offset="0" stop-color="#f87171" stop-opacity=".95"/><stop offset="1" stop-color="#f87171" stop-opacity="0"/></radialGradient></defs><rect width="100" height="60" fill="#164d36"/><path class="pitch-line" d="M1 1h98v58H1zM50 1v58M50 25a5 5 0 1 0 0 10a5 5 0 1 0 0-10M99 20h-12v20h12"/><g id="heatmap-zones"></g></svg><p class="lab-legend">Illustrative activity only — not tracking data from a real player.</p></div><div class="lab-controls"><h3>Explore a role</h3><label for="heat-role">Position profile</label><select id="heat-role"><option value="defender">Defender</option><option value="midfielder" selected>Midfielder</option><option value="forward">Forward</option></select><div class="lab-result" id="heat-description"></div><button class="lab-button secondary" type="button" id="heat-reset">Reset to midfielder</button></div></div>
+            </div>
+
+            <div class="lab-panel" id="tool-tactics" role="tabpanel" hidden>
+                <div class="lab-panel-header"><div><p class="section-kicker">Team shape</p><h2>Tactical Explorer</h2></div><p>Switch formation, then click a player to learn what that position generally contributes in the shape.</p></div>
+                <div class="lab-layout"><div><svg class="lab-pitch" id="tactical-pitch" viewBox="0 0 100 60" role="img" aria-label="Interactive illustrative tactical formation pitch"><rect width="100" height="60" fill="#164d36"/><path class="pitch-line" d="M1 1h98v58H1zM50 1v58M50 25a5 5 0 1 0 0 10a5 5 0 1 0 0-10M99 20h-12v20h12"/><g id="tactical-lines"></g><g id="tactical-players"></g></svg><p class="lab-legend">Click a player marker to inspect the role. Positions are illustrative, not tracking coordinates.</p></div><div class="lab-controls"><h3>Choose a formation</h3><select id="formation-select"><option value="433">4-3-3</option><option value="442">4-4-2</option><option value="352">3-5-2</option></select><div class="lab-result" id="formation-description"></div><button class="lab-button secondary" type="button" id="tactical-reset">Reset formation</button></div></div>
+            </div>
+        </section>
+        <a class="footy-back-link lab-footer-link" href="footy.html">← Back to LARPING FOOTY</a>
+    </main>
+
+    <footer class="footy-footer"><p>© 2026 LARPING FOOTY. No badges, just vibes and data.</p><nav aria-label="Portfolio links"><a href="index.html">Portfolio</a><a href="resume.html">Resume</a><a href="scratch.html">Academic Assignment</a></nav></footer>
+
+    <script>
+        (function () {
+            var toolCards = document.querySelectorAll('[data-tool]');
+            var panels = document.querySelectorAll('.lab-panel');
+            toolCards.forEach(function (card) {
+                card.addEventListener('click', function () {
+                    var id = card.getAttribute('data-tool');
+                    toolCards.forEach(function (item) { var active = item === card; item.classList.toggle('is-active', active); item.setAttribute('aria-selected', active ? 'true' : 'false'); });
+                    panels.forEach(function (panel) { panel.hidden = panel.id !== id; });
+                });
+            });
+
+            function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+            function percent(value) { return Math.round(value * 100) + '%'; }
+            function svgEl(name, attrs) { var el = document.createElementNS('http://www.w3.org/2000/svg', name); Object.keys(attrs).forEach(function (key) { el.setAttribute(key, attrs[key]); }); return el; }
+
+            var xgPitch = document.getElementById('xg-pitch');
+            var xgShots = document.getElementById('xg-shots');
+            var xgValues = [];
+            function shotProbability(x, y) { var distance = Math.hypot(100 - x, y - 30); var centrality = 1 - Math.min(1, Math.abs(y - 30) / 30); return clamp(0.03 + (1 - Math.min(1, distance / 100)) * 0.35 + centrality * 0.12, 0.03, 0.55); }
+            xgPitch.addEventListener('click', function (event) { var box = xgPitch.getBoundingClientRect(); var x = clamp((event.clientX - box.left) / box.width * 100, 2, 98); var y = clamp((event.clientY - box.top) / box.height * 60, 2, 58); var xg = shotProbability(x, y); xgValues.push(xg); var shot = svgEl('g', {}); shot.appendChild(svgEl('circle', { cx: x, cy: y, r: 1.7 + xg * 4, fill: '#4ade80', 'fill-opacity': '.85', stroke: '#f8fafc', 'stroke-width': '.45' })); shot.appendChild(svgEl('text', { x: x + 2, y: y - 2, 'font-size': '3', fill: '#f8fafc' })); shot.lastChild.textContent = xg.toFixed(2); xgShots.appendChild(shot); document.getElementById('xg-last').textContent = xg.toFixed(2); document.getElementById('xg-total').textContent = xgValues.reduce(function (sum, value) { return sum + value; }, 0).toFixed(2); document.getElementById('xg-count').textContent = xgValues.length; document.getElementById('xg-message').textContent = 'Shot ' + xgValues.length + ': ' + percent(xg) + ' illustrative scoring probability.'; });
+            document.getElementById('xg-reset').addEventListener('click', function () { xgValues = []; xgShots.innerHTML = ''; document.getElementById('xg-last').textContent = '—'; document.getElementById('xg-total').textContent = '0.00'; document.getElementById('xg-count').textContent = '0'; document.getElementById('xg-message').textContent = 'Click the pitch to take your first shot.'; });
+
+            var players = { "Maya Torres": [84, 78, 82, 71, 48], "Leo Martins": [76, 88, 74, 63, 61], "Amina Okafor": [68, 72, 69, 91, 77], "Nico Alvarez": [91, 64, 89, 58, 42] };
+            var metrics = ['Goals', 'Assists', 'Passing', 'Shooting', 'Defense']; var playerA = document.getElementById('player-a'); var playerB = document.getElementById('player-b');
+            Object.keys(players).forEach(function (name, index) { [playerA, playerB].forEach(function (select) { var option = document.createElement('option'); option.value = name; option.textContent = name; select.appendChild(option); }); if (index === 1) playerB.value = name; });
+            function renderComparison() { var a = playerA.value, b = playerB.value, valuesA = players[a], valuesB = players[b]; document.getElementById('player-a-label').textContent = a; document.getElementById('player-b-label').textContent = b; var chart = document.getElementById('player-chart'); chart.innerHTML = ''; chart.appendChild(svgEl('line', { x1: 50, y1: 25, x2: 50, y2: 350, stroke: '#64748b' })); chart.appendChild(svgEl('line', { x1: 50, y1: 350, x2: 700, y2: 350, stroke: '#64748b' })); metrics.forEach(function (metric, index) { var x = 80 + index * 125; var aHeight = valuesA[index] * 2.5, bHeight = valuesB[index] * 2.5; chart.appendChild(svgEl('rect', { class: 'bar-a', x: x, y: 350 - aHeight, width: 28, height: aHeight, rx: 3 })); chart.appendChild(svgEl('rect', { class: 'bar-b', x: x + 34, y: 350 - bHeight, width: 28, height: bHeight, rx: 3 })); var label = svgEl('text', { x: x + 31, y: 375, 'text-anchor': 'middle' }); label.textContent = metric; chart.appendChild(label); }); document.getElementById('compare-summary').innerHTML = '<strong>' + a + '</strong> leads in ' + metrics.filter(function (_, i) { return valuesA[i] > valuesB[i]; }).length + ' of 5 categories; <strong>' + b + '</strong> leads in ' + metrics.filter(function (_, i) { return valuesB[i] > valuesA[i]; }).length + '. Scores are illustrative indexes from 0–100.'; }
+            playerA.addEventListener('change', renderComparison); playerB.addEventListener('change', renderComparison); document.getElementById('compare-reset').addEventListener('click', function () { playerA.value = 'Maya Torres'; playerB.value = 'Leo Martins'; renderComparison(); }); renderComparison();
+
+            var predictorInputs = ['home-attack', 'home-defense', 'away-attack', 'away-defense', 'home-advantage'];
+            function renderPrediction() { var values = {}; predictorInputs.forEach(function (id) { values[id] = Number(document.getElementById(id).value); document.getElementById(id + '-value').textContent = values[id]; }); var homeScore = values['home-attack'] * .6 + (100 - values['away-defense']) * .4 + values['home-advantage']; var awayScore = values['away-attack'] * .6 + (100 - values['home-defense']) * .4; var gap = homeScore - awayScore; var home = Math.exp(gap / 28), away = Math.exp(-gap / 28), draw = 1.15; var total = home + away + draw; var probabilities = [home / total, draw / total, away / total]; ['prob-home', 'prob-draw', 'prob-away'].forEach(function (id, i) { document.getElementById(id).textContent = percent(probabilities[i]); }); var chart = document.getElementById('predictor-chart'); chart.innerHTML = ''; ['Home win', 'Draw', 'Away win'].forEach(function (label, i) { var y = 52 + i * 78; var width = probabilities[i] * 560; var text = svgEl('text', { x: 20, y: y + 22 }); text.textContent = label; chart.appendChild(text); chart.appendChild(svgEl('rect', { x: 130, y: y, width: 560, height: 32, rx: 5, fill: '#152438' })); chart.appendChild(svgEl('rect', { x: 130, y: y, width: width, height: 32, rx: 5, fill: i === 1 ? '#60a5fa' : '#4ade80' })); var value = svgEl('text', { x: 140 + width, y: y + 22 }); value.textContent = percent(probabilities[i]); chart.appendChild(value); }); }
+            predictorInputs.forEach(function (id) { document.getElementById(id).addEventListener('input', renderPrediction); }); document.getElementById('predict-reset').addEventListener('click', function () { [['home-attack', 72], ['home-defense', 66], ['away-attack', 68], ['away-defense', 70], ['home-advantage', 8]].forEach(function (item) { document.getElementById(item[0]).value = item[1]; }); renderPrediction(); }); renderPrediction();
+
+            var penaltyGame = document.getElementById('penalty-game');
+            var penaltyScene = document.getElementById('penalty-scene');
+            var penaltyTargets = document.getElementById('penalty-targets');
+            var penaltyBall = document.getElementById('game-ball');
+            var penaltyKeeper = document.getElementById('penalty-keeper');
+            var penaltyPower = document.getElementById('penalty-power');
+            var penaltyTakeButton = document.getElementById('take-penalty');
+            var penaltySelectedZone = null;
+            var penaltyRound = 1;
+            var penaltyGoals = 0;
+            var penaltySaves = 0;
+            var penaltyMisses = 0;
+            var penaltyHistory = [];
+            var penaltyShooting = false;
+            var penaltyFinished = false;
+            var penaltyZones = {
+                'top-left': { label: 'top left', x: 313, y: 207, row: 'high', col: 'left', miss: .07, save: .15 },
+                'top-centre': { label: 'top centre', x: 500, y: 207, row: 'high', col: 'centre', miss: .03, save: .25 },
+                'top-right': { label: 'top right', x: 687, y: 207, row: 'high', col: 'right', miss: .07, save: .15 },
+                'middle-left': { label: 'middle left', x: 313, y: 252, row: 'middle', col: 'left', miss: .04, save: .18 },
+                'middle-centre': { label: 'middle centre', x: 500, y: 252, row: 'middle', col: 'centre', miss: .02, save: .31 },
+                'middle-right': { label: 'middle right', x: 687, y: 252, row: 'middle', col: 'right', miss: .04, save: .18 },
+                'bottom-left': { label: 'bottom left', x: 313, y: 297, row: 'low', col: 'left', miss: .06, save: .16 },
+                'bottom-centre': { label: 'bottom centre', x: 500, y: 297, row: 'low', col: 'centre', miss: .03, save: .27 },
+                'bottom-right': { label: 'bottom right', x: 687, y: 297, row: 'low', col: 'right', miss: .06, save: .16 }
+            };
+            var penaltyZoneKeys = Object.keys(penaltyZones);
+
+            penaltyZoneKeys.forEach(function (key, index) {
+                var zone = penaltyZones[key];
+                var target = svgEl('rect', { class: 'penalty-target', 'data-zone': key, x: zone.x - 93, y: zone.y - 22, width: 186, height: 44, tabindex: '0', role: 'button', 'aria-label': 'Aim ' + zone.label });
+                target.addEventListener('click', function () { selectPenaltyZone(key); });
+                target.addEventListener('keydown', function (event) { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectPenaltyZone(key); } });
+                penaltyTargets.appendChild(target);
+            });
+
+            function selectPenaltyZone(key) {
+                if (penaltyShooting || penaltyFinished) return;
+                penaltySelectedZone = key;
+                penaltyTargets.querySelectorAll('.penalty-target').forEach(function (target) { target.classList.toggle('is-selected', target.getAttribute('data-zone') === key); });
+                document.getElementById('penalty-message').textContent = 'Aiming ' + penaltyZones[key].label + '. Adjust power, then take the shot.';
+            }
+
+            function updatePenaltyStats() {
+                var shots = penaltyGoals + penaltySaves + penaltyMisses;
+                document.getElementById('penalty-goals').textContent = penaltyGoals;
+                document.getElementById('penalty-saves').textContent = penaltySaves;
+                document.getElementById('penalty-misses').textContent = penaltyMisses;
+                document.getElementById('penalty-shots').textContent = shots;
+                document.getElementById('penalty-rate').textContent = shots ? percent(penaltyGoals / shots) : '0%';
+                document.getElementById('penalty-round-number').textContent = Math.min(penaltyRound, 5);
+                document.querySelectorAll('.penalty-round-dot').forEach(function (dot, index) { dot.className = 'penalty-round-dot' + (penaltyHistory[index] ? ' ' + penaltyHistory[index].outcome : ''); });
+                var historyList = document.getElementById('penalty-history');
+                historyList.innerHTML = '';
+                penaltyHistory.forEach(function (shot, index) { var item = document.createElement('li'); item.innerHTML = '<span>Shot ' + (index + 1) + ' · ' + shot.zone + ' · ' + shot.power + '% power</span><strong>' + shot.result + '</strong>'; historyList.appendChild(item); });
+            }
+
+            function resetPenaltyAnimation() {
+                penaltyGame.classList.remove('goal-celebration', 'shot-missing', 'is-shooting');
+                penaltyKeeper.setAttribute('class', 'penalty-keeper');
+                penaltyKeeper.setAttribute('transform', 'translate(500 245)');
+                penaltyKeeper.querySelectorAll('animateTransform').forEach(function (animation) { animation.remove(); });
+                penaltyBall.setAttribute('transform', 'translate(500 548)');
+                penaltyBall.querySelectorAll('animateTransform').forEach(function (animation) { animation.remove(); });
+                penaltyTargets.querySelectorAll('.penalty-target').forEach(function (target) { target.classList.remove('is-selected', 'is-disabled'); });
+            }
+
+            function animateKeeperDive(zone, result) {
+                var direction = result === 'save' ? zone.row + '-' + zone.col : ['high-left', 'high-right', 'middle-centre', 'low-left', 'low-right'][Math.floor(Math.random() * 5)];
+                var dives = {
+                    'high-left': { x: -170, y: -28, rotate: -14, scale: .78 },
+                    'high-centre': { x: 0, y: -28, rotate: 0, scale: .78 },
+                    'high-right': { x: 170, y: -28, rotate: 14, scale: .78 },
+                    'middle-left': { x: -170, y: 2, rotate: -22, scale: .82 },
+                    'middle-centre': { x: 0, y: -12, rotate: 0, scale: .84 },
+                    'middle-right': { x: 170, y: 2, rotate: 22, scale: .82 },
+                    'low-left': { x: -150, y: 24, rotate: -16, scale: .76 },
+                    'low-centre': { x: 0, y: 20, rotate: 0, scale: .76 },
+                    'low-right': { x: 150, y: 24, rotate: 16, scale: .76 }
+                };
+                var dive = dives[direction];
+                penaltyKeeper.querySelectorAll('animateTransform').forEach(function (animation) { animation.remove(); });
+                [['translate', '0 0', dive.x + ' ' + dive.y], ['rotate', '0 0 0', dive.rotate + ' 0 0'], ['scale', '1', dive.scale]].forEach(function (values) {
+                    var animation = svgEl('animateTransform', { attributeName: 'transform', type: values[0], additive: 'sum', from: values[1], to: values[2], dur: '650ms', fill: 'freeze' });
+                    penaltyKeeper.appendChild(animation);
+                    if (animation.beginElement) animation.beginElement();
+                });
+            }
+
+            function animatePenaltyShot(zone, result) {
+                var dx = zone.x - 500;
+                var dy = zone.y - 548;
+                if (result === 'miss') { dx += zone.col === 'left' ? -120 : zone.col === 'right' ? 120 : 0; dy -= 90; }
+                var ballAnimation = svgEl('animateTransform', { attributeName: 'transform', type: 'translate', additive: 'sum', from: '0 0', to: dx + ' ' + dy, dur: '650ms', fill: 'freeze' });
+                penaltyBall.appendChild(ballAnimation);
+                penaltyBall.querySelectorAll('animateTransform').forEach(function (animation) { if (animation !== ballAnimation) animation.remove(); });
+                animateKeeperDive(zone, result);
+                penaltyGame.classList.add('is-shooting');
+                if (result === 'goal') penaltyGame.classList.add('goal-celebration');
+                if (result === 'miss') penaltyGame.classList.add('shot-missing');
+                if (ballAnimation.beginElement) ballAnimation.beginElement();
+            }
+
+            function takePenalty() {
+                if (!penaltySelectedZone || penaltyShooting || penaltyFinished) {
+                    if (!penaltySelectedZone) document.getElementById('penalty-message').textContent = 'Select one of the nine target zones first.';
+                    return;
+                }
+                resetPenaltyAnimation();
+                penaltyShooting = true;
+                penaltyGame.classList.add('is-shooting');
+                penaltyPower.disabled = true;
+                penaltyTakeButton.disabled = true;
+                var zone = penaltyZones[penaltySelectedZone];
+                var power = Number(penaltyPower.value);
+                var powerError = Math.abs(power - 72) / 65;
+                var missChance = clamp(zone.miss + powerError * .42, .04, .62);
+                var saveChance = clamp(zone.save * (1.1 - (power - 35) / 260), .08, .5);
+                var roll = Math.random();
+                var result = roll < missChance ? 'miss' : roll < missChance + saveChance ? 'save' : 'goal';
+                animatePenaltyShot(zone, result);
+                window.setTimeout(function () {
+                    if (result === 'goal') penaltyGoals++;
+                    if (result === 'save') penaltySaves++;
+                    if (result === 'miss') penaltyMisses++;
+                    var resultLabel = result === 'goal' ? 'GOAL' : result === 'save' ? 'SAVED' : 'MISS';
+                    penaltyHistory.push({ zone: zone.label, power: power, outcome: result, result: resultLabel });
+                    penaltyRound++;
+                    updatePenaltyStats();
+                    document.getElementById('penalty-message').textContent = result === 'goal' ? 'GOAL! You found the ' + zone.label + ' corner.' : result === 'save' ? 'SAVED! The keeper read your ' + zone.label + ' attempt.' : 'MISS! The power sent the ball outside the target.';
+                    penaltySelectedZone = null;
+                    penaltyShooting = false;
+                    resetPenaltyAnimation();
+                    if (penaltyHistory.length === 5) finishPenaltyShootout(); else { penaltyPower.disabled = false; penaltyTakeButton.disabled = false; }
+                }, 760);
+            }
+
+            function finishPenaltyShootout() {
+                penaltyFinished = true;
+                penaltyPower.disabled = true;
+                penaltyTakeButton.disabled = true;
+                var feedback = penaltyGoals >= 4 ? 'Clinical finishing. The keeper will be thinking about that one all week.' : penaltyGoals >= 3 ? 'Solid shootout. Enough composure to larp convincingly.' : penaltyGoals >= 1 ? 'A few nerves, a few lessons. Study the zones and try again.' : 'A brutal night from the spot. The analytics lab offers a rematch.';
+                document.getElementById('penalty-final').textContent = 'Shootout complete: ' + penaltyGoals + ' goals from 5 shots. ' + feedback;
+                document.getElementById('penalty-final').classList.add('is-visible');
+                document.getElementById('penalty-play-again').hidden = false;
+            }
+
+            function resetPenaltyGame() {
+                penaltySelectedZone = null; penaltyRound = 1; penaltyGoals = 0; penaltySaves = 0; penaltyMisses = 0; penaltyHistory = []; penaltyShooting = false; penaltyFinished = false; penaltyPower.disabled = false; penaltyTakeButton.disabled = false; penaltyPower.value = 72; document.getElementById('penalty-power-value').textContent = '72%'; document.getElementById('penalty-final').classList.remove('is-visible'); document.getElementById('penalty-play-again').hidden = true; resetPenaltyAnimation(); updatePenaltyStats(); document.getElementById('penalty-message').textContent = 'Choose a target zone inside the goal to take your first shot.';
+            }
+
+            penaltyPower.addEventListener('input', function () { document.getElementById('penalty-power-value').textContent = penaltyPower.value + '%'; });
+            document.getElementById('take-penalty').addEventListener('click', takePenalty);
+            document.getElementById('penalty-reset').addEventListener('click', resetPenaltyGame);
+            document.getElementById('penalty-play-again').addEventListener('click', resetPenaltyGame);
+            updatePenaltyStats();
+
+            var heatRoles = { defender: { description: 'Defenders tend to concentrate activity around their own half and the channels in front of goal.', zones: [[18, 30, 22, 18, 'heat-green'], [35, 20, 16, 13, 'heat-orange'], [35, 40, 16, 13, 'heat-orange']] }, midfielder: { description: 'Midfielders often cover the largest area, connecting the defensive and attacking thirds.', zones: [[42, 30, 25, 20, 'heat-green'], [58, 25, 18, 15, 'heat-orange'], [30, 35, 15, 12, 'heat-green']] }, forward: { description: 'Forwards usually see their hottest activity near the box, where shots and final passes happen.', zones: [[78, 30, 20, 17, 'heat-red'], [65, 23, 17, 13, 'heat-orange'], [65, 38, 17, 13, 'heat-orange']] } };
+            function renderHeatmap() { var role = document.getElementById('heat-role').value, data = heatRoles[role], group = document.getElementById('heatmap-zones'); group.innerHTML = ''; data.zones.forEach(function (zone) { group.appendChild(svgEl('ellipse', { cx: zone[0], cy: zone[1], rx: zone[2], ry: zone[3], fill: 'url(#' + zone[4] + ')' })); }); document.getElementById('heat-description').textContent = data.description; } document.getElementById('heat-role').addEventListener('change', renderHeatmap); document.getElementById('heat-reset').addEventListener('click', function () { document.getElementById('heat-role').value = 'midfielder'; renderHeatmap(); }); renderHeatmap();
+
+            var formations = { '433': { description: 'The 4-3-3 uses three forwards for width and a midfield trio to support circulation and pressing.', players: [['GK', 9, 30], ['LB', 24, 10], ['LCB', 24, 24], ['RCB', 24, 36], ['RB', 24, 50], ['LCM', 43, 18], ['CM', 43, 30], ['RCM', 43, 42], ['LW', 70, 12], ['ST', 78, 30], ['RW', 70, 48]] }, '442': { description: 'The 4-4-2 creates two clear lines of four, with two forwards sharing the highest line.', players: [['GK', 9, 30], ['LB', 24, 10], ['LCB', 24, 24], ['RCB', 24, 36], ['RB', 24, 50], ['LM', 48, 10], ['LCM', 48, 24], ['RCM', 48, 36], ['RM', 48, 50], ['ST', 76, 24], ['ST', 76, 38]] }, '352': { description: 'The 3-5-2 adds a central defender and wingbacks, aiming to control the middle while supporting two forwards.', players: [['GK', 9, 30], ['LCB', 25, 18], ['CB', 25, 30], ['RCB', 25, 42], ['LWB', 48, 8], ['LCM', 48, 22], ['CM', 48, 30], ['RCM', 48, 38], ['RWB', 48, 52], ['ST', 76, 24], ['ST', 76, 38]] } };
+            function renderFormation() { var key = document.getElementById('formation-select').value, data = formations[key], group = document.getElementById('tactical-players'); group.innerHTML = ''; document.getElementById('formation-description').textContent = data.description; data.players.forEach(function (player, index) { var item = svgEl('g', { class: 'formation-player', tabindex: '0' }); item.appendChild(svgEl('circle', { cx: player[1], cy: player[2], r: 3, fill: '#4ade80', stroke: '#0d1928', 'stroke-width': '.8' })); var label = svgEl('text', { x: player[1], y: player[2] + 1, 'text-anchor': 'middle', 'font-size': '2.2', fill: '#0d1928' }); label.textContent = index + 1; item.appendChild(label); item.addEventListener('click', function () { group.querySelectorAll('.formation-player').forEach(function (node) { node.classList.remove('is-selected'); }); item.classList.add('is-selected'); document.getElementById('formation-description').textContent = player[0] + ': an illustrative position in the ' + key + ' shape. Click another marker to inspect it.'; }); item.addEventListener('keydown', function (event) { if (event.key === 'Enter' || event.key === ' ') item.click(); }); group.appendChild(item); }); } document.getElementById('formation-select').addEventListener('change', renderFormation); document.getElementById('tactical-reset').addEventListener('click', function () { document.getElementById('formation-select').value = '433'; renderFormation(); }); renderFormation();
+        }());
+    </script>
+</body>
+</html>

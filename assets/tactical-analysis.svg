@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative 4-3-3 tactical analysis</title>
+  <desc id="desc">A soccer pitch displaying an illustrative 4-3-3 formation and passing connections.</desc>
+  <rect width="800" height="500" rx="24" fill="#0d1928"/>
+  <text x="40" y="48" fill="#f1f5f9" font-family="Arial, sans-serif" font-size="24" font-weight="700">TACTICAL ANALYSIS</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="Arial, sans-serif" font-size="13">ILLUSTRATIVE PASSING NETWORK · 4–3–3 FORMATION</text>
+  <rect x="40" y="100" width="720" height="320" rx="8" fill="#123044" stroke="#4ade80" stroke-width="2"/>
+  <g fill="none" stroke="#86efac" stroke-opacity=".72" stroke-width="2">
+    <line x1="400" y1="100" x2="400" y2="420"/><circle cx="400" cy="260" r="42"/>
+    <rect x="40" y="165" width="112" height="190"/><rect x="648" y="165" width="112" height="190"/>
+    <rect x="40" y="215" width="54" height="90"/><rect x="706" y="215" width="54" height="90"/>
+    <circle cx="400" cy="260" r="4" fill="#86efac"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-linecap="round">
+    <path d="M105 260 L190 175 L300 220 L400 180 L500 220 L610 175 L695 260" stroke-width="3"/>
+    <path d="M190 175 L245 315 L400 180 M300 220 L400 320 L500 220 M610 175 L555 315 L400 320" stroke-width="2" stroke-dasharray="8 7" opacity=".8"/>
+    <path d="M245 315 L400 320 L555 315 M400 320 L400 180" stroke-width="3"/>
+  </g>
+  <g fill="#4ade80" stroke="#f1f5f9" stroke-width="2">
+    <circle cx="105" cy="260" r="12"/><circle cx="190" cy="175" r="12"/><circle cx="300" cy="220" r="12"/><circle cx="400" cy="180" r="12"/><circle cx="500" cy="220" r="12"/><circle cx="610" cy="175" r="12"/><circle cx="695" cy="260" r="12"/>
+    <circle cx="245" cy="315" r="12"/><circle cx="400" cy="320" r="12"/><circle cx="555" cy="315" r="12"/>
+  </g>
+  <g fill="#f97316" stroke="#f1f5f9" stroke-width="2"><circle cx="400" cy="260" r="12"/><circle cx="400" cy="385" r="12"/></g>
+  <g fill="#f1f5f9" font-family="Arial, sans-serif" font-size="11" text-anchor="middle">
+    <text x="105" y="264">GK</text><text x="190" y="179">LB</text><text x="300" y="224">LCB</text><text x="400" y="184">RCB</text><text x="500" y="224">RB</text><text x="610" y="179">LW</text><text x="695" y="264">RW</text><text x="245" y="319">8</text><text x="400" y="324">6</text><text x="555" y="319">10</text><text x="400" y="264">9</text><text x="400" y="389">Goal</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#cbd5e1">
+    <text x="55" y="442">Build-up</text><text x="690" y="442" text-anchor="end">Attacking direction →</text>
+  </g>
+  <g transform="translate(285 458)" font-family="Arial, sans-serif" font-size="11" fill="#cbd5e1">
+    <line x1="0" y1="0" x2="35" y2="0" stroke="#4ade80" stroke-width="3"/><text x="44" y="4">Primary connection</text>
+    <line x1="150" y1="0" x2="185" y2="0" stroke="#4ade80" stroke-width="2" stroke-dasharray="7 6"/><text x="194" y="4">Secondary connection</text>
+  </g>
+</svg>

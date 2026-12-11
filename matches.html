@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LARPING FOOTY Match Centre — live matches, standings, and top scorers.">
+    <title>Match Centre | LARPING FOOTY</title>
+    <link rel="stylesheet" href="css/scratch.css">
+</head>
+<body class="footy-page matches-page">
+    <header class="footy-header">
+        <nav class="footy-nav" aria-label="Primary navigation">
+            <a class="footy-brand" href="footy.html">LARPING <span>FOOTY</span></a>
+            <input class="footy-nav-toggle" type="checkbox" id="footy-nav-toggle" aria-label="Toggle navigation">
+            <label class="footy-nav-toggle-label" for="footy-nav-toggle"><span></span><span></span><span></span></label>
+            <div class="footy-nav-links">
+                <a href="matches.html" aria-current="page">Match Centre</a>
+                <a href="knowledge.html">Ball Knowledge</a>
+                <a href="history.html">European Royalty</a>
+                <a href="analytics-lab.html">The LARP Lab</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard-main matches-main">
+        <section class="dashboard-intro">
+            <p class="footy-eyebrow">Match Centre</p>
+            <h1>Follow the action.</h1>
+            <p>Keep up with live scores, competition standings, and the players finding the back of the net across Europe’s biggest competitions.</p>
+        </section>
+
+        <section class="match-centre-panel" aria-labelledby="match-centre-title">
+            <div class="dashboard-section-heading">
+                <div>
+                    <p class="section-kicker">Live football data</p>
+                    <h2 id="match-centre-title">Match Centre</h2>
+                </div>
+                <p class="dashboard-note">Data provided by Rotascore.</p>
+            </div>
+
+            <div class="match-tabs" role="tablist" aria-label="Match Centre views">
+                <button class="match-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="matches-live" id="tab-live" data-match-tab="matches-live">Live Matches</button>
+                <button class="match-tab" type="button" role="tab" aria-selected="false" aria-controls="matches-standings" id="tab-standings" data-match-tab="matches-standings">Standings</button>
+                <button class="match-tab" type="button" role="tab" aria-selected="false" aria-controls="matches-scorers" id="tab-scorers" data-match-tab="matches-scorers">Top Scorers</button>
+            </div>
+
+            <div class="match-tab-panel is-active" id="matches-live" role="tabpanel" aria-labelledby="tab-live">
+                <h3>Live Matches</h3>
+                <p>Follow live scores, upcoming fixtures and recent results from Europe’s biggest competitions.</p>
+                <div class="rotascore-widget" data-type="matches" data-leagues="jednm9whz0ryox8,z8yomo4h7wq0j6l,vl7oqdehlyr510j" data-theme="dark" data-locale="en">
+                    <noscript><a href="https://www.rotascore.com/en">Rotascore</a></noscript>
+                </div>
+                <p class="rotascore-credit"><a href="https://www.rotascore.com/en">Rotascore</a></p>
+            </div>
+
+            <div class="match-tab-panel" id="matches-standings" role="tabpanel" aria-labelledby="tab-standings" hidden>
+                <h3>League Standings</h3>
+                <p>Explore the latest competition standings across Europe’s elite soccer competitions.</p>
+                <div class="league-grid match-widget-grid">
+                    <article class="league-card">
+                        <h3>Premier League</h3>
+                        <div class="rotascore-widget" data-type="standings" data-id="jednm9whz0ryox8" data-theme="dark" data-locale="en"><noscript><a href="https://www.rotascore.com/en">Premier League · Rotascore</a></noscript></div>
+                        <p class="rotascore-credit"><a href="https://www.rotascore.com/en">Rotascore</a></p>
+                    </article>
+                    <article class="league-card">
+                        <h3>La Liga</h3>
+                        <div class="rotascore-widget" data-type="standings" data-id="vl7oqdehlyr510j" data-theme="dark" data-locale="en"><noscript><a href="https://www.rotascore.com/en">La Liga · Rotascore</a></noscript></div>
+                        <p class="rotascore-credit"><a href="https://www.rotascore.com/en">Rotascore</a></p>
+                    </article>
+                    <article class="league-card">
+                        <h3>UEFA Champions League</h3>
+                        <div class="rotascore-widget" data-type="standings" data-id="z8yomo4h7wq0j6l" data-theme="dark" data-locale="en"><noscript><a href="https://www.rotascore.com/en">Champions League · Rotascore</a></noscript></div>
+                        <p class="rotascore-credit"><a href="https://www.rotascore.com/en">Rotascore</a></p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="match-tab-panel" id="matches-scorers" role="tabpanel" aria-labelledby="tab-scorers" hidden>
+                <h3>Top Scorers</h3>
+                <p>Discover the leading goalscorers across Europe’s biggest competitions.</p>
+                <div class="league-grid match-widget-grid">
+                    <article class="league-card">
+                        <h3>Premier League</h3>
+                        <div class="rotascore-widget" data-type="scorers" data-id="jednm9whz0ryox8" data-theme="dark" data-locale="en"><noscript><a href="https://www.rotascore.com/en">Premier League · Rotascore</a></noscript></div>
+                        <p class="rotascore-credit"><a href="https://www.rotascore.com/en">Rotascore</a></p>
+                    </article>
+                    <article class="league-card">
+                        <h3>La Liga</h3>
+                        <div class="rotascore-widget" data-type="scorers" data-id="vl7oqdehlyr510j" data-theme="dark" data-locale="en"><noscript><a href="https://www.rotascore.com/en">La Liga · Rotascore</a></noscript></div>
+                        <p class="rotascore-credit"><a href="https://www.rotascore.com/en">Rotascore</a></p>
+                    </article>
+                    <article class="league-card">
+                        <h3>UEFA Champions League</h3>
+                        <div class="rotascore-widget" data-type="scorers" data-id="z8yomo4h7wq0j6l" data-theme="dark" data-locale="en"><noscript><a href="https://www.rotascore.com/en">Champions League · Rotascore</a></noscript></div>
+                        <p class="rotascore-credit"><a href="https://www.rotascore.com/en">Rotascore</a></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footy-footer">
+        <p>© 2026 LARPING FOOTY. No badges, just vibes and data.</p>
+        <nav aria-label="Portfolio links"><a href="index.html">Portfolio</a><a href="resume.html">Resume</a><a href="scratch.html">Academic Assignment</a></nav>
+    </footer>
+
+    <script>
+        (function () {
+            var tabs = document.querySelectorAll('[data-match-tab]');
+            var panels = document.querySelectorAll('.match-tab-panel');
+
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    var panelId = tab.getAttribute('data-match-tab');
+                    tabs.forEach(function (item) {
+                        var selected = item === tab;
+                        item.classList.toggle('is-active', selected);
+                        item.setAttribute('aria-selected', selected ? 'true' : 'false');
+                    });
+                    panels.forEach(function (panel) {
+                        panel.hidden = panel.id !== panelId;
+                        panel.classList.toggle('is-active', panel.id === panelId);
+                    });
+                    window.dispatchEvent(new Event('resize'));
+                });
+            });
+        }());
+    </script>
+    <script async src="https://www.rotascore.com/embed/v1.js"></script>
+</body>
+</html>

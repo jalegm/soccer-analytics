@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LARPING FOOTY: real football data, interactive analytics, and absolutely no coaching badges required.">
+    <title>LARPING FOOTY | Fake it till you pundit.</title>
+    <link rel="stylesheet" href="css/scratch.css">
+</head>
+<body class="footy-page" id="top">
+    <header class="footy-header">
+        <nav class="footy-nav" aria-label="Primary navigation">
+            <a class="footy-brand" href="footy.html" aria-current="page">LARPING <span>FOOTY</span></a>
+            <input class="footy-nav-toggle" type="checkbox" id="footy-nav-toggle" aria-label="Toggle navigation">
+            <label class="footy-nav-toggle-label" for="footy-nav-toggle"><span></span><span></span><span></span></label>
+            <div class="footy-nav-links">
+                <a href="matches.html">Match Centre</a>
+                <a href="knowledge.html">Ball Knowledge</a>
+                <a href="history.html">European Royalty</a>
+                <a href="analytics-lab.html">The LARP Lab</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="footy-main">
+        <section class="footy-hero" aria-labelledby="hero-title">
+            <div class="footy-hero-copy">
+                <p class="footy-eyebrow">The unofficial football intelligence department</p>
+                <h1 id="hero-title">LARPING <span>FOOTY</span></h1>
+                <p class="footy-tagline">Fake it till you pundit.</p>
+                <p class="footy-description">Real football data. Interactive analytics. Absolutely no coaching badges required.</p>
+            </div>
+            <div class="footy-hero-mark" aria-hidden="true">
+                <span>90</span>
+                <small>MIN</small>
+            </div>
+        </section>
+
+        <section class="footy-dashboard" aria-labelledby="dashboard-title">
+            <div class="footy-section-heading">
+                <p class="footy-eyebrow">Choose your rabbit hole</p>
+                <h2 id="dashboard-title">Your football education starts here.</h2>
+            </div>
+            <div class="footy-card-grid">
+                <a class="footy-card" href="matches.html">
+                    <span class="footy-card-icon" aria-hidden="true">↗</span>
+                    <span class="footy-card-content"><strong>Match Centre</strong><span>Follow the action.</span></span>
+                    <span class="footy-card-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="footy-card" href="knowledge.html">
+                    <span class="footy-card-icon" aria-hidden="true">◎</span>
+                    <span class="footy-card-content"><strong>Ball Knowledge</strong><span>Learn the game.</span></span>
+                    <span class="footy-card-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="footy-card" href="history.html">
+                    <span class="footy-card-icon" aria-hidden="true">♛</span>
+                    <span class="footy-card-content"><strong>European Royalty</strong><span>Explore history.</span></span>
+                    <span class="footy-card-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="footy-card" href="analytics-lab.html">
+                    <span class="footy-card-icon" aria-hidden="true">⌁</span>
+                    <span class="footy-card-content"><strong>The LARP Lab</strong><span>Put your ball knowledge to the test.</span></span>
+                    <span class="footy-card-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="footy-stats" aria-label="LARPING FOOTY at a glance">
+            <div><strong>3</strong><span>competitions to explore</span></div>
+            <div><strong>7</strong><span>live Rotascore widgets</span></div>
+            <div><strong>6</strong><span>interactive tools in the Lab</span></div>
+        </section>
+
+        <section class="footy-live" aria-labelledby="live-preview-title">
+            <div class="footy-live-copy">
+                <p class="footy-eyebrow">Match Centre preview</p>
+                <h2 id="live-preview-title">Keep one eye on the scores.</h2>
+                <p>See what is happening now, then confidently explain it to someone who definitely did not ask.</p>
+                <a class="footy-button" href="matches.html">Open Match Centre <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="footy-live-widget">
+                <div class="rotascore-widget" data-type="matches" data-leagues="jednm9whz0ryox8,z8yomo4h7wq0j6l,vl7oqdehlyr510j" data-theme="dark" data-locale="en">
+                    <noscript><a href="https://www.rotascore.com/en">Rotascore</a></noscript>
+                </div>
+                <p class="rotascore-credit"><a href="https://www.rotascore.com/en">Live match data by Rotascore</a></p>
+            </div>
+        </section>
+
+        <section class="footy-landscape" aria-labelledby="landscape-title">
+            <div class="footy-section-heading">
+                <p class="footy-eyebrow">Know the landscape</p>
+                <h2 id="landscape-title">Three competitions. Six clubs. Unlimited opinions.</h2>
+                <p>Start with the names you know, then follow the numbers until you sound like you always knew what a low block was.</p>
+            </div>
+            <div class="footy-competition-grid">
+                <article class="footy-competition"><img src="assets/premier-league.svg" alt="Premier League illustrative badge"><div><h3>Premier League</h3><p>Intensity, transitions, and the occasional 4–4 thriller.</p></div></article>
+                <article class="footy-competition"><img src="assets/la-liga.svg" alt="La Liga illustrative badge"><div><h3>La Liga</h3><p>Technical detail, tactical chess, and very serious midfield chat.</p></div></article>
+                <article class="footy-competition"><img src="assets/champions-league.svg" alt="UEFA Champions League illustrative badge"><div><h3>Champions League</h3><p>European nights, historic giants, and drama on schedule.</p></div></article>
+            </div>
+            <div class="footy-club-row" aria-label="Illustrative club badges">
+                <span><img src="assets/real-madrid.svg" alt="Real Madrid illustrative crest"><small>Real Madrid</small></span>
+                <span><img src="assets/barcelona.svg" alt="Barcelona illustrative crest"><small>Barcelona</small></span>
+                <span><img src="assets/manchester-city.svg" alt="Manchester City illustrative crest"><small>Man City</small></span>
+                <span><img src="assets/liverpool.svg" alt="Liverpool illustrative crest"><small>Liverpool</small></span>
+                <span><img src="assets/arsenal.svg" alt="Arsenal illustrative crest"><small>Arsenal</small></span>
+                <span><img src="assets/bayern-munich.svg" alt="Bayern Munich illustrative crest"><small>Bayern</small></span>
+            </div>
+            <p class="footy-asset-note">Local illustrative badges are used for reliable offline display; they are not official club or competition marks.</p>
+        </section>
+    </main>
+
+    <footer class="footy-footer">
+        <p>© 2026 LARPING FOOTY. No badges, just vibes and data.</p>
+        <nav aria-label="Portfolio links">
+            <a href="index.html">Portfolio</a>
+            <a href="resume.html">Resume</a>
+            <a href="scratch.html">Academic Assignment</a>
+        </nav>
+    </footer>
+    <script async src="https://www.rotascore.com/embed/v1.js"></script>
+</body>
+</html>
